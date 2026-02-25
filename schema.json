@@ -1,0 +1,42 @@
+{
+    "package": "dynamic_pricing",
+    "service": "DynamicPricingService",
+    "messages": {
+        "PriceRequest": {
+            "ticker": "string"
+        },
+        "PriceResponse": {
+            "ticker": "string",
+            "price": "double",
+            "volume": "int64",
+            "timestamp_ns": "int64"
+        },
+        "SubscribeRequest": {
+            "tickers": "repeated string",
+            "num_updates": "int32"
+        },
+        "PriceUpdate": {
+            "ticker": "string",
+            "bid": "double",
+            "ask": "double",
+            "last": "double",
+            "volume": "int64",
+            "timestamp_ns": "int64",
+            "sequence": "int32"
+        }
+    },
+    "rpcs": [
+        {
+            "name": "GetPrice",
+            "input": "PriceRequest",
+            "output": "PriceResponse",
+            "server_streaming": false
+        },
+        {
+            "name": "SubscribePrices",
+            "input": "SubscribeRequest",
+            "output": "PriceUpdate",
+            "server_streaming": true
+        }
+    ]
+}

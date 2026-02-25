@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package pricing;
+
+// Stock pricing service with unary and streaming RPCs
+service PricingService {
+  // Get a single price quote for a ticker
+  rpc GetPrice(PriceRequest) returns (PriceResponse);
+
+  // Subscribe to live price updates (server-side streaming)
+  rpc SubscribePrices(SubscribeRequest) returns (stream PriceUpdate);
+}
+
+message PriceRequest {
+  string ticker = 1;
+}
+
+message PriceResponse {
+  string ticker = 1;
+  double price = 2;
+  int64 volume = 3;
+  int64 timestamp_ns = 4;
+}
+
+message SubscribeRequest {
+  repeated string tickers = 1;
+  int32 num_updates = 2;    // total number of updates to stream (0 = unlimited)
+}
+
+message PriceUpdate {
+  string ticker = 1;
+  double bid = 2;
+  double ask = 3;
+  double last = 4;
+  int64 volume = 5;
+  int64 timestamp_ns = 6;
+  int32 sequence = 7;       // monotonically increasing sequence number
+}
